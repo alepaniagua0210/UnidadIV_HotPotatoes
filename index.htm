@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es" prefix="dc: http://purl.org/dc/elements/1.1/">
+<head>
+    <meta name="author" content="Created with Hot Potatoes by Half-Baked Software, registered to Alejandro."/>
+    <meta name="keywords" content="Hot Potatoes, Hot Potatoes, Half-Baked Software, Windows, University of Victoria"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="dc:creator" content="Alejandro" />
+    <meta name="dc:title" content="Complete los siguientes enunciados" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Interactivo: Calidad del Software</title>
+
+    <style>
+        /* ----------------------------- */
+        /* ESTILOS BASE Y MODERNIZACIÓN */
+        /* ----------------------------- */
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #eef2ff;
+            --secondary-color: #06d6a0;
+            --secondary-dark: #05b388;
+            --text-dark: #1e293b;
+            --text-medium: #475569;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            color: var(--text-dark);
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Layout principal */
+        .page-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ----------------------------- */
+        /* HEADER CON IMAGEN */
+        /* ----------------------------- */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-white);
+            padding: 0.75rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .title-container {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .ExerciseTitle {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .ExerciseSubtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            background: var(--primary-light);
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 2rem;
+        }
+
+        /* ----------------------------- */
+        /* BARRA DE NAVEGACIÓN (Botones siguiente/anterior) */
+        /* ----------------------------- */
+        .NavButtonBar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .NavButton {
+            background: var(--bg-white);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            font-size: 0.9rem;
+        }
+
+        .NavButton:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ----------------------------- */
+        /* TARJETA PRINCIPAL DEL EJERCICIO */
+        /* ----------------------------- */
+        .ExerciseContainer {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .StdDiv {
+            background: var(--primary-light);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        #Instructions {
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        /* Estilos del texto del ejercicio (Cloze) - MEJORADO CON PADDING */
+        .ClozeBody {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+        }
+
+        /* Cada enunciado individual con espaciado */
+        .ClozeBody > div,
+        .ClozeBody > br + span,
+        .ClozeBody > span.GapSpan {
+            display: block;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .ClozeBody > div:hover,
+        .ClozeBody > br + span:hover {
+            background: #fef3c7;
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Estilo específico para cada línea de enunciado */
+        .enunciado-linea {
+            display: block;
+            margin-bottom: 1.25rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .enunciado-linea:hover {
+            background: #fefce8;
+            transform: translateX(3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Números de enunciado */
+        .enunciado-numero {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 0.75rem;
+            background: var(--primary-light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Campos de texto (gaps) modernos */
+        input.GapBox {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.5rem 0.8rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+            text-align: center;
+            font-family: monospace;
+            width: auto;
+            min-width: 120px;
+            margin: 0 0.25rem;
+        }
+
+        input.GapBox:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            background: white;
+        }
+
+        /* Botones de acción (Check y Hint) */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .FuncButton {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+            min-width: 120px;
+        }
+
+        .FuncButton:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .FuncButton:active {
+            transform: translateY(0);
+        }
+
+        /* Feedback modal moderno */
+        .Feedback {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            padding: 2rem;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            position: fixed;
+            z-index: 1000;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .FeedbackText {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .FeedbackText .CorrectAnswer {
+            color: var(--secondary-color);
+        }
+
+        #FeedbackOKButton {
+            background: white;
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #FeedbackOKButton:hover {
+            background: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        /* ----------------------------- */
+        /* FOOTER MODERNO */
+        /* ----------------------------- */
+        .main-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin: 0 0.75rem;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding: 1rem;
+            }
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .ExerciseTitle {
+                font-size: 1.3rem;
+            }
+            .ExerciseContainer {
+                padding: 1rem;
+            }
+            .ClozeBody {
+                font-size: 0.95rem;
+                padding: 0.75rem;
+            }
+            .enunciado-linea {
+                padding: 0.5rem;
+            }
+            input.GapBox {
+                min-width: 80px;
+                font-size: 0.85rem;
+                padding: 0.3rem 0.5rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Utilidades extra */
+        .GapSpan {
+            display: inline-block;
+            margin: 0 4px;
+        }
+
+        /* Animación suave al cargar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .enunciado-linea {
+            animation: fadeInUp 0.3s ease backwards;
+        }
+
+        /* Delay escalonado para cada enunciado */
+        .enunciado-linea:nth-child(1) { animation-delay: 0.05s; }
+        .enunciado-linea:nth-child(2) { animation-delay: 0.10s; }
+        .enunciado-linea:nth-child(3) { animation-delay: 0.15s; }
+        .enunciado-linea:nth-child(4) { animation-delay: 0.20s; }
+        .enunciado-linea:nth-child(5) { animation-delay: 0.25s; }
+        .enunciado-linea:nth-child(6) { animation-delay: 0.30s; }
+        .enunciado-linea:nth-child(7) { animation-delay: 0.35s; }
+        .enunciado-linea:nth-child(8) { animation-delay: 0.40s; }
+        .enunciado-linea:nth-child(9) { animation-delay: 0.45s; }
+        .enunciado-linea:nth-child(10) { animation-delay: 0.50s; }
+        .enunciado-linea:nth-child(11) { animation-delay: 0.55s; }
+        .enunciado-linea:nth-child(12) { animation-delay: 0.60s; }
+        .enunciado-linea:nth-child(13) { animation-delay: 0.65s; }
+        .enunciado-linea:nth-child(14) { animation-delay: 0.70s; }
+        .enunciado-linea:nth-child(15) { animation-delay: 0.75s; }
+    </style>
+
+    <script>
+        //<![CDATA[
+        // TODAS LAS FUNCIONES ORIGINALES SE MANTIENEN INTACTAS
+        
+        // Definiciones para el funcionamiento
+        function TrackFocus(n){ console.log("Focus en gap "+n); window.currentGap=n; }
+        function LeaveGap(){}
+        function HideFeedback(){ document.getElementById('FeedbackDiv').style.display='none'; }
+        function ShowMessage(msg){ 
+            document.getElementById('FeedbackContent').innerHTML = msg;
+            document.getElementById('FeedbackDiv').style.display = 'block';
+        }
+        
+        // Respuestas correctas
+        const ANSWERS = ["requerimientos","usuario","FTQ","negra","blanca","funcional","estructural","mantenibilidad","preventivo","correctivo","Formales","continua","interfaces","holística","eficiencia"];
+        
+        function CheckAnswers(){
+            let allOk=true;
+            let correctCount=0;
+            
+            for(let i=0;i<=14;i++){
+                let input = document.getElementById('Gap'+i);
+                if(input && input.value.trim().toLowerCase() !== ANSWERS[i].toLowerCase()){
+                    allOk=false;
+                    input.style.borderColor = "#e11d48";
+                    input.style.backgroundColor = "#fef2f2";
+                }else if(input){
+                    correctCount++;
+                    input.style.borderColor = "#10b981";
+                    input.style.backgroundColor = "#f0fdf4";
+                }
+            }
+            
+            if(allOk) {
+                ShowMessage("✅ ¡Excelente! Has completado todos los enunciados correctamente.<br><br>🎉 Puntuación: 15/15 (100%)");
+            } else {
+                ShowMessage(`❌ Respuestas correctas: ${correctCount}/15<br><br>📝 Los campos en rojo necesitan revisión. ¡Sigue intentando!`);
+            }
+        }
+        
+        
+        window.StartUp = function(){
+            console.log("Ejercicio cargado con diseño moderno y mejor espaciado");
+            for(let i=0;i<=14;i++){
+                let input = document.getElementById('Gap'+i);
+                if(input) {
+                    input.style.borderColor = "#cbd5e1";
+                    input.style.backgroundColor = "var(--bg-light)";
+                }
+            }
+        };
+        //]]>
+    </script>
+</head>
+<body onload="StartUp()">
+
+<div class="page-wrapper">
+    <!-- HEADER CON IMAGEN SUPERIOR IZQUIERDA -->
+    <header class="main-header">
+        <div class="logo-container">
+            <!-- IMAGEN PERSONALIZADA -->
+            <img class="logo-img" src="Logo/UNI.png" alt="Logo UNI">
+        </div>
+        <div class="title-container">
+            <h1 class="ExerciseTitle">Complete los siguientes enunciados</h1>
+            <div class="ExerciseSubtitle">Unidad IV: Calidad del Software</div>
+        </div>
+        <div style="width: 60px;"></div> <!-- Espaciador para equilibrar -->
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DEL EJERCICIO -->
+    <div id="ContainerDiv">
+        <div class="ExerciseContainer">
+            <div id="InstructionsDiv" class="StdDiv">
+                <div id="Instructions"> Complete los enunciados según lo estudiado en la Unidad IV: Calidad del Software</div>
+            </div>
+
+            <div id="ClozeDiv">
+                <form id="Cloze" method="post" autocomplete="off" onsubmit="return false;">
+                    <div class="ClozeBody">
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">1</span>
+                            La calidad del software es el grado en que un sistema cumple con los 
+                            <span class="GapSpan" id="GapSpan0"><input type="text" autocomplete="off" id="Gap0" onfocus="TrackFocus(0)" onblur="LeaveGap()" class="GapBox" size="14" placeholder="______"/></span> 
+                            técnicos predefinidos y satisface las expectativas del cliente.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">2</span>
+                            Según Deming, la calidad se define en función de la satisfacción de las necesidades del 
+                            <span class="GapSpan" id="GapSpan1"><input type="text" autocomplete="off" id="Gap1" onfocus="TrackFocus(1)" onblur="LeaveGap()" class="GapBox" size="7" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">3</span>
+                            La filosofía propuesta por Crosby para prevenir errores desde el inicio se denomina 
+                            <span class="GapSpan" id="GapSpan2"><input type="text" autocomplete="off" id="Gap2" onfocus="TrackFocus(2)" onblur="LeaveGap()" class="GapBox" size="6" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">4</span>
+                            La calidad funcional se evalúa desde una perspectiva de caja 
+                            <span class="GapSpan" id="GapSpan3"><input type="text" autocomplete="off" id="Gap3" onfocus="TrackFocus(3)" onblur="LeaveGap()" class="GapBox" size="6" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">5</span>
+                            La calidad estructural se evalúa desde una perspectiva de caja 
+                            <span class="GapSpan" id="GapSpan4"><input type="text" autocomplete="off" id="Gap4" onfocus="TrackFocus(4)" onblur="LeaveGap()" class="GapBox" size="6" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">6</span>
+                            Las pruebas de aceptación del usuario permiten evaluar la calidad 
+                            <span class="GapSpan" id="GapSpan5"><input type="text" autocomplete="off" id="Gap5" onfocus="TrackFocus(5)" onblur="LeaveGap()" class="GapBox" size="9" placeholder="______"/></span> del software.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">7</span>
+                            El análisis estático de código es una técnica utilizada para evaluar la calidad 
+                            <span class="GapSpan" id="GapSpan6"><input type="text" autocomplete="off" id="Gap6" onfocus="TrackFocus(6)" onblur="LeaveGap()" class="GapBox" size="11" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">8</span>
+                            La facilidad para realizar modificaciones en el software corresponde a la característica denominada 
+                            <span class="GapSpan" id="GapSpan7"><input type="text" autocomplete="off" id="Gap7" onfocus="TrackFocus(7)" onblur="LeaveGap()" class="GapBox" size="14" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">9</span>
+                            El Aseguramiento de la Calidad del Software posee un enfoque 
+                            <span class="GapSpan" id="GapSpan8"><input type="text" autocomplete="off" id="Gap8" onfocus="TrackFocus(8)" onblur="LeaveGap()" class="GapBox" size="10" placeholder="______"/></span> porque busca evitar la aparición de defectos.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">10</span>
+                            Las pruebas de software poseen un enfoque 
+                            <span class="GapSpan" id="GapSpan9"><input type="text" autocomplete="off" id="Gap9" onfocus="TrackFocus(9)" onblur="LeaveGap()" class="GapBox" size="10" placeholder="______"/></span> porque buscan detectar defectos existentes.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">11</span>
+                            Las inspecciones realizadas por compañeros de trabajo reciben el nombre de Revisiones Técnicas 
+                            <span class="GapSpan" id="GapSpan10"><input type="text" autocomplete="off" id="Gap10" onfocus="TrackFocus(10)" onblur="LeaveGap()" class="GapBox" size="8" placeholder="______"/></span>.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">12</span>
+                            La recopilación de métricas y estadísticas permite impulsar la mejora 
+                            <span class="GapSpan" id="GapSpan11"><input type="text" autocomplete="off" id="Gap11" onfocus="TrackFocus(11)" onblur="LeaveGap()" class="GapBox" size="8" placeholder="______"/></span> de los procesos.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">13</span>
+                            Las pruebas de integración verifican las 
+                            <span class="GapSpan" id="GapSpan12"><input type="text" autocomplete="off" id="Gap12" onfocus="TrackFocus(12)" onblur="LeaveGap()" class="GapBox" size="10" placeholder="______"/></span> y la comunicación entre módulos del sistema.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">14</span>
+                            Las pruebas de sistema evalúan la aplicación de forma 
+                            <span class="GapSpan" id="GapSpan13"><input type="text" autocomplete="off" id="Gap13" onfocus="TrackFocus(13)" onblur="LeaveGap()" class="GapBox" size="9" placeholder="______"/></span>, considerando todos sus componentes integrados.
+                        </div>
+
+                        <div class="enunciado-linea">
+                            <span class="enunciado-numero">15</span>
+                            La optimización de recursos y tiempo durante el proceso de pruebas se conoce como 
+                            <span class="GapSpan" id="GapSpan14"><input type="text" autocomplete="off" id="Gap14" onfocus="TrackFocus(14)" onblur="LeaveGap()" class="GapBox" size="10" placeholder="______"/></span>.
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="action-buttons">
+                <button id="CheckButton2" class="FuncButton" onclick="CheckAnswers()">✓ Verificar respuestas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div class="Feedback" id="FeedbackDiv">
+        <div class="FeedbackText" id="FeedbackContent"></div>
+        <button id="FeedbackOKButton" class="FuncButton" onclick="HideFeedback(); return false;">Aceptar</button>
+    </div>
+</div>
+
+<!-- FOOTER MODERNO -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-copyright">
+            &copy; 2026 Manuel Alejandro Paniagua Miranda | 4T2-SIS - Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
